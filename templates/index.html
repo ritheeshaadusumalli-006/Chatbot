@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TNEA AI College Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="logo">
+                🎓
+            </div>
+
+            <div>
+
+                <h2>TNEA AI</h2>
+
+                <p>
+                    College Assistant
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="new-chat"
+            onclick="newChat()">
+
+            ＋ New chat
+
+        </button>
+
+
+        <div class="try-title">
+
+            TRY ASKING
+
+        </div>
+
+
+        <div class="suggestions">
+
+            <button onclick="useSuggestion(
+                'My cutoff is 185 in BC. Which CSE colleges can I get?'
+            )">
+
+                My cutoff is 185 in BC.
+                Which CSE colleges can I get?
+
+            </button>
+
+
+            <button onclick="useSuggestion(
+                'Which ECE colleges are in Chennai?'
+            )">
+
+                Which ECE colleges are in Chennai?
+
+            </button>
+
+
+            <button onclick="useSuggestion(
+                'What is TNEA counselling?'
+            )">
+
+                What is TNEA counselling?
+
+            </button>
+
+
+            <button onclick="useSuggestion(
+                'What is BC category?'
+            )">
+
+                What is BC category?
+
+            </button>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="stat">
+
+                <span>
+                    Records
+                </span>
+
+                <strong>
+                    {{ records }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span>
+                    Colleges
+                </span>
+
+                <strong>
+                    {{ colleges }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    TNEA College Assistant
+                </h1>
+
+                <p>
+                    Ask questions naturally about colleges,
+                    cutoffs and counselling.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- CHAT -->
+        <section
+            class="chat-area"
+            id="chatArea">
+
+            <div
+                class="welcome"
+                id="welcome">
+
+                <div class="welcome-icon">
+                    🎓
+                </div>
+
+                <h2>
+                    How can I help you today?
+                </h2>
+
+                <p>
+                    Ask me about TNEA colleges,
+                    branches, districts and cutoff predictions.
+                </p>
+
+
+                <div class="quick-grid">
+
+                    <button onclick="useSuggestion(
+                        'My cutoff is 185 in BC. Which CSE colleges can I get?'
+                    )">
+
+                        🎯 My cutoff is 185 in BC.
+                        Which CSE colleges can I get?
+
+                    </button>
+
+
+                    <button onclick="useSuggestion(
+                        'Which ECE colleges are in Chennai?'
+                    )">
+
+                        🏫 Which ECE colleges are in Chennai?
+
+                    </button>
+
+
+                    <button onclick="useSuggestion(
+                        'What is the cutoff for CSE in my college?'
+                    )">
+
+                        📊 What is the cutoff for CSE
+                        in my college?
+
+                    </button>
+
+
+                    <button onclick="useSuggestion(
+                        'What is TNEA counselling?'
+                    )">
+
+                        📚 What is TNEA counselling?
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INPUT -->
+        <div class="input-wrapper">
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Ask about TNEA colleges, cutoffs, branches..."
+                    autocomplete="off">
+
+                <button
+                    onclick="sendMessage()"
+                    id="sendButton">
+
+                    ➤
+
+                </button>
+
+            </div>
+
+            <p class="input-help">
+
+                TNEA AI can help you find colleges based
+                on cutoff and community.
+
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
